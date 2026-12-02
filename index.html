@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monatsplan – Predigtdienstgruppe</title>
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLEN & JAHRESZEITEN-FARBSCHEMATA
+           ========================================================================== */
+        :root {
+            /* Winter (Standard): Marineblau & Schieferblau */
+            --primary: #1E3A5F;
+            --primary-light: #2E5484;
+            --accent: #4A7C9B;
+            --accent-soft: #9EC3DA;
+            --accent-bg: #F0F6FA;
+            --bg-tint: #F6F9FC;
+            --border-color: #DCE5EF;
+            --text-dark: #1F2937;
+            --text-muted: #5A6577;
+            --white: #FFFFFF;
+            /* SVG-Landschaftsfarben */
+            --svg-sky-top: #EFF5FA;
+            --svg-sky-bottom: #DCE8F2;
+            --svg-sun: #9EC3DA;
+            --svg-hill-1: #8FAEC6;
+            --svg-hill-2: #4A7C9B;
+            --svg-hill-3: #1E3A5F;
+        }
+
+        [data-theme="spring"] {
+            /* Frühling: Salbeigrün & Wiesengrün */
+            --primary: #2D5A4C;
+            --primary-light: #3D7563;
+            --accent: #6B9E78;
+            --accent-soft: #B2D4BA;
+            --accent-bg: #F1F8F3;
+            --bg-tint: #F5F9F6;
+            --border-color: #D7E6DC;
+            --svg-sky-top: #F4F9F2;
+            --svg-sky-bottom: #E0EFE4;
+            --svg-sun: #E2C675;
+            --svg-hill-1: #9DC4A7;
+            --svg-hill-2: #6B9E78;
+            --svg-hill-3: #2D5A4C;
+        }
+
+        [data-theme="summer"] {
+            /* Sommer: Ozean-Petrol & Warmer Sand */
+            --primary: #2B5B6C;
+            --primary-light: #3B768B;
+            --accent: #C89652;
+            --accent-soft: #E8C796;
+            --accent-bg: #FCF7F0;
+            --bg-tint: #F3F8FA;
+            --border-color: #D6E4E9;
+            --svg-sky-top: #FCF7EE;
+            --svg-sky-bottom: #E2F0F4;
+            --svg-sun: #E5B168;
+            --svg-hill-1: #8CB6C4;
+            --svg-hill-2: #4A879B;
+            --svg-hill-3: #2B5B6C;
+        }
+
+        [data-theme="autumn"] {
+            /* Herbst: Terrakotta & Warmer Bernstein */
+            --primary: #6E3B2E;
+            --primary-light: #8A4D3D;
+            --accent: #C97A4B;
+            --accent-soft: #E8B18E;
+            --accent-bg: #FCF4EF;
+            --bg-tint: #FAF6F4;
+            --border-color: #E8DAD4;
+            --svg-sky-top: #FDF5EE;
+            --svg-sky-bottom: #F2E2D7;
+            --svg-sun: #DF9464;
+            --svg-hill-1: #C9987E;
+            --svg-hill-2: #A66045;
+            --svg-hill-3: #6E3B2E;
+        }
+
+        [data-theme="anthracite"] {
+            /* Anthrazit & Schiefergrau */
+            --primary: #2D3748;
+            --primary-light: #4A5568;
+            --accent: #718096;
+            --accent-soft: #CBD5E0;
+            --accent-bg: #F7FAFC;
+            --bg-tint: #F8FAFC;
+            --border-color: #E2E8F0;
+            --svg-sky-top: #F7FAFC;
+            --svg-sky-bottom: #E2E8F0;
+            --svg-sun: #CBD5E0;
+            --svg-hill-1: #A0AEC0;
+            --svg-hill-2: #718096;
+            --svg-hill-3: #2D3748;
+        }
+
+        /* ==========================================================================
+           2. BASIS- & STUDIO-STEUERLEISTE
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #DCE3EC;
+            color: var(--text-dark);
+            line-height: 1.45;
+            padding-bottom: 48px;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        /* Zweizeilige kompakte Steuerleiste */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #172031;
+            color: #F8FAFC;
+            padding: 10px 18px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #293548;
+        }
+
+        .toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: rgba(30, 41, 59, 0.75);
+            padding: 4px 8px;
+            border-radius: 8px;
+            border: 1px solid #2D3B50;
+        }
+
+        .toolbar-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94A3B8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-right: 2px;
+        }
+
+        .toolbar-select {
+            background: #273549;
+            color: #F8FAFC;
+            border: 1px solid #42536D;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .toolbar-select:hover,
+        .toolbar-select:focus {
+            border-color: #38BDF8;
+        }
+
+        .btn {
+            background: #273549;
+            color: #F1F5F9;
+            border: 1px solid #42536D;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.14s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: #364761;
+            border-color: #64748B;
+        }
+
+        .btn-snippet {
+            background: #1E2D42;
+            border-color: #3B5272;
+            color: #E2E8F0;
+        }
+
+        .btn-snippet:hover {
+            background: #2B4160;
+            border-color: #60A5FA;
+        }
+
+        .btn-accent {
+            background: #0F766E;
+            border-color: #14B8A6;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .btn-accent:hover {
+            background: #0D9488;
+        }
+
+        .btn-primary {
+            background: #2563EB;
+            border-color: #3B82F6;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #1D4ED8;
+        }
+
+        .btn-danger {
+            background: transparent;
+            border-color: #475569;
+            color: #CBD5E1;
+        }
+
+        .btn-danger:hover {
+            background: #991B1B;
+            border-color: #DC2626;
+            color: #FFF;
+        }
+
+        .theme-swatch {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #E2E8F0;
+            cursor: pointer;
+            transition: transform 0.14s ease;
+        }
+
+        .theme-swatch:hover {
+            transform: scale(1.15);
+        }
+
+        .theme-swatch.active {
+            outline: 2px solid #38BDF8;
+            outline-offset: 2px;
+        }
+
+        .checkbox-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: #E2E8F0;
+            cursor: pointer;
+            user-select: none;
+            padding: 2px 4px;
+        }
+
+        .checkbox-pill input {
+            accent-color: #38BDF8;
+            cursor: pointer;
+        }
+
+        .slider-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #E2E8F0;
+        }
+
+        .slider-wrap input[type="range"] {
+            width: 85px;
+            accent-color: #38BDF8;
+            cursor: pointer;
+        }
+
+        .save-status {
+            font-size: 11.5px;
+            color: #6EE7B7;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(16, 185, 129, 0.12);
+            padding: 4px 9px;
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        /* Info-Leiste unter der Toolbar */
+        .edit-hint {
+            max-width: 210mm;
+            margin: 0 auto 12px auto;
+            padding: 7px 14px;
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            color: #92400E;
+            border-radius: 6px;
+            font-size: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* ==========================================================================
+           3. DIN A4 BLATT-CONTAINER
+           ========================================================================== */
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: var(--white);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        [contenteditable="true"] {
+            outline: none;
+            border-radius: 3px;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        [contenteditable="true"]:hover {
+            background-color: rgba(120, 145, 175, 0.14);
+        }
+
+        [contenteditable="true"]:focus {
+            background-color: rgba(120, 145, 175, 0.2);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        /* ==========================================================================
+           4. KOPFBEREICH / BANNER
+           ========================================================================== */
+        .header-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 24px 30px 20px 30px;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .main-title {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 7px;
+            flex-wrap: wrap;
+        }
+
+        .month-pill {
+            background: var(--accent);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 6px;
+            letter-spacing: 0.02em;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+        }
+
+        .yeartext-box {
+            background: rgba(255, 255, 255, 0.12);
+            border-left: 3.5px solid var(--accent-soft);
+            padding: 9px 14px;
+            border-radius: 0 6px 6px 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.97);
+            line-height: 1.4;
+        }
+
+        .yeartext-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-soft);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* ==========================================================================
+           5. HAUPTBEREICH: TERMIN-TABELLE
+           ========================================================================== */
+        .content-body {
+            padding: 18px 30px 14px 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .section-heading {
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 6px;
+        }
+
+        .schedule-table thead th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            padding: 0 10px 2px 10px;
+        }
+
+        .event-row {
+            background: var(--bg-tint);
+            border-radius: 8px;
+        }
+
+        .event-row td {
+            padding: 9px 10px;
+            vertical-align: middle;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        .event-row td:first-child {
+            border-left: 4px solid var(--primary);
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            width: 24%;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .event-row.highlight td:first-child {
+            border-left-color: var(--accent);
+        }
+
+        .event-row.highlight {
+            background: var(--accent-bg);
+        }
+
+        .event-row td:nth-child(2) {
+            width: 13%;
+            font-weight: 600;
+            color: var(--text-dark);
+            white-space: nowrap;
+        }
+
+        .event-row td:nth-child(3) {
+            width: 30%;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .event-row td:nth-child(4) {
+            width: 33%;
+            border-right: 1px solid var(--border-color);
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+            color: var(--text-muted);
+            font-size: 12.5px;
+            line-height: 1.38;
+            position: relative;
+            padding-right: 12px;
+        }
+
+        .event-cell-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .event-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex: 1;
+        }
+
+        .status-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 1.5px 6px;
+            border-radius: 4px;
+            line-height: 1.2;
+        }
+
+        .status-badge.neu {
+            background: #DCFCE7;
+            color: #166534;
+            border: 1px solid #86EFAC;
+        }
+
+        .status-badge.geaendert {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FCD34D;
+        }
+
+        .cat-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            font-size: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+            user-select: none;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            transition: transform 0.1s ease, border-color 0.15s ease;
+        }
+
+        .cat-icon-btn:hover {
+            border-color: var(--accent);
+            transform: scale(1.08);
+        }
+
+        /* Hover-Steuerung pro Zeile (nur Bildschirm) */
+        .row-actions {
+            position: absolute;
+            top: -12px;
+            right: 6px;
+            display: flex;
+            gap: 3px;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            background: var(--white);
+            padding: 2px 4px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+            border: 1px solid var(--border-color);
+            z-index: 5;
+        }
+
+        .event-row:hover .row-actions {
+            opacity: 1;
+        }
+
+        .row-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            height: 20px;
+            min-width: 20px;
+            padding: 0 4px;
+            border-radius: 4px;
+            font-size: 10.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .row-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .row-btn.star.active {
+            color: #D97706;
+        }
+
+        .row-btn.badge-toggle.active {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .row-btn.delete:hover {
+            background: #DC2626;
+            color: var(--white);
+        }
+
+        /* ==========================================================================
+           5b. SONNTAGSVORTRÄGE-BLOCK
+           ========================================================================== */
+        .talks-section {
+            margin-top: 2px;
+            background: var(--bg-tint);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 11px 14px;
+        }
+
+        .talks-section.collapsed .talks-body {
+            display: none;
+        }
+
+        .talks-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+        }
+
+        .talks-section.collapsed .talks-header {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .talks-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .talks-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .mini-btn {
+            background: var(--white);
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.14s ease;
+        }
+
+        .mini-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .talks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .talk-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-left: 3.5px solid var(--accent);
+            border-radius: 6px;
+            padding: 5px 9px;
+            font-size: 12.5px;
+            position: relative;
+        }
+
+        .talk-date {
+            width: 125px;
+            flex-shrink: 0;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .talk-topic {
+            flex: 1;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .talk-speaker {
+            width: 32%;
+            flex-shrink: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        .talk-del-btn {
+            opacity: 0;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 11px;
+            cursor: pointer;
+            padding: 2px 5px;
+            border-radius: 4px;
+            transition: opacity 0.14s ease;
+        }
+
+        .talk-row:hover .talk-del-btn {
+            opacity: 1;
+        }
+
+        .talk-del-btn:hover {
+            background: #DC2626;
+            color: #FFF;
+        }
+
+        /* ==========================================================================
+           6. UNTERER BEREICH: STIMMUNGSBILD / GRAFIK-RAHMEN & FUSSZEILE
+           ========================================================================== */
+        .visual-section {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .visual-section.hidden {
+            display: none !important;
+        }
+
+        .visual-frame {
+            width: 100%;
+            height: 130px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            position: relative;
+            background: var(--bg-tint);
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .visual-frame:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .visual-frame.dragover {
+            border: 2px dashed var(--accent);
+            opacity: 0.85;
+        }
+
+        .visual-frame svg,
+        .visual-frame img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .visual-overlay-hint {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(15, 23, 42, 0.74);
+            color: #FFF;
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .visual-frame:hover .visual-overlay-hint {
+            opacity: 1;
+        }
+
+        .visual-caption {
+            text-align: center;
+            font-size: 12px;
+            font-style: italic;
+            color: var(--text-muted);
+            padding: 1px 8px;
+        }
+
+        .page-footer {
+            padding: 10px 30px 14px 30px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-tint);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           7. MODALE DIALOGE (OHNE window.confirm / window.alert)
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #FFF;
+            border-radius: 10px;
+            max-width: 420px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1E293B;
+            margin-bottom: 8px;
+        }
+
+        .modal-text {
+            font-size: 13.5px;
+            color: #475569;
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .modal-btn {
+            padding: 7px 13px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            color: #334155;
+        }
+
+        .modal-btn:hover {
+            background: #E2E8F0;
+        }
+
+        .modal-btn.primary {
+            background: #2563EB;
+            border-color: #2563EB;
+            color: #FFF;
+        }
+
+        .modal-btn.primary:hover {
+            background: #1D4ED8;
+        }
+
+        .modal-btn.confirm-danger {
+            background: #DC2626;
+            border-color: #DC2626;
+            color: #FFF;
+        }
+
+        .modal-btn.confirm-danger:hover {
+            background: #B91C1C;
+        }
+
+        /* Toast-Benachrichtigung */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1E293B;
+            color: #F8FAFC;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            border-left: 4px solid #38BDF8;
+            z-index: 400;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           8. RESPONSIVE ANPASSUNG FÜR SMARTPHONES
+           ========================================================================== */
+        @media screen and (max-width: 820px) {
+            .a4-page {
+                width: 96%;
+                min-height: auto;
+            }
+            .edit-hint {
+                width: 96%;
+            }
+            .content-body {
+                padding: 16px;
+            }
+            .header-banner {
+                padding: 18px;
+            }
+            .page-footer {
+                padding: 10px 16px;
+            }
+            .schedule-table thead {
+                display: none;
+            }
+            .schedule-table,
+            .schedule-table tbody,
+            .schedule-table tr,
+            .schedule-table td {
+                display: block;
+                width: 100% !important;
+            }
+            .event-row {
+                margin-bottom: 10px;
+                border: 1px solid var(--border-color);
+                border-left: 4px solid var(--primary);
+                padding: 8px 10px;
+            }
+            .event-row.highlight {
+                border-left-color: var(--accent);
+            }
+            .event-row td {
+                border: none !important;
+                padding: 3px 0;
+            }
+            .talk-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 3px;
+            }
+            .talk-speaker {
+                width: 100%;
+                text-align: left;
+            }
+        }
+
+        /* ==========================================================================
+           9. DRUCK-OPTIMIERUNG (EXAKT 1 SEITE DIN A4)
+           ========================================================================== */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .toolbar,
+            .edit-hint,
+            .row-actions,
+            .talks-controls,
+            .talk-del-btn,
+            .visual-overlay-hint,
+            .modal-backdrop,
+            .toast {
+                display: none !important;
+            }
+
+            .talks-section.collapsed {
+                display: none !important;
+            }
+
+            .a4-page {
+                width: 210mm;
+                height: 297mm;
+                min-height: 297mm;
+                max-height: 297mm;
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                page-break-after: avoid;
+                page-break-inside: avoid;
+            }
+
+            [contenteditable="true"]:hover,
+            [contenteditable="true"]:focus {
+                background-color: transparent !important;
+                box-shadow: none !important;
+            }
+
+            .cat-icon-btn {
+                border: none;
+                background: transparent;
+                box-shadow: none;
+                width: auto;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         STEUERLEISTE (NUR AM BILDSCHIRM SICHTBAR)
+         ====================================================================== -->
+    <div class="toolbar">
+        <!-- ZEILE 1: ZEITRAUM, JAHRESZEITEN-FARBEN & EXPORT -->
+        <div class="toolbar-row">
+            <div class="toolbar-group">
+                <span class="toolbar-label">Zeitraum:</span>
+                <select id="month-select" class="toolbar-select" onchange="handlePeriodChange()" title="Monat auswählen">
+                    <option value="Januar">Januar</option>
+                    <option value="Februar">Februar</option>
+                    <option value="März">März</option>
+                    <option value="April">April</option>
+                    <option value="Mai">Mai</option>
+                    <option value="Juni">Juni</option>
+                    <option value="Juli">Juli</option>
+                    <option value="August">August</option>
+                    <option value="September">September</option>
+                    <option value="Oktober">Oktober</option>
+                    <option value="November">November</option>
+                    <option value="Dezember" selected>Dezember</option>
+                </select>
+
+                <select id="year-select" class="toolbar-select" onchange="handlePeriodChange()" title="Jahr auswählen">
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                </select>
+
+                <button class="btn btn-accent" onclick="openNextMonthModal()" title="Einen Monat weiterschalten und Stand aktualisieren">⏭️ Nächster Monat</button>
+            </div>
+
+            <div class="toolbar-group">
+                <span class="toolbar-label">Farben:</span>
+                <button class="theme-swatch active" style="background: linear-gradient(135deg, #1E3A5F 50%, #4A7C9B 50%);" onclick="setTheme('winter', this, true)" title="Winter (Marineblau & Schiefer)"></button>
+                <button class="theme-swatch" style="background: linear-gradient(135deg, #2D5A4C 50%, #6B9E78 50%);" onclick="setTheme('spring', this, true)" title="Frühling (Salbeigrün & Wiese)"></button>
+                <button class="theme-swatch" style="background: linear-gradient(135deg, #2B5B6C 50%, #C89652 50%);" onclick="setTheme('summer', this, true)" title="Sommer (Ozean & Sand/Goldocker)"></button>
+                <button class="theme-swatch" style="background: linear-gradient(135deg, #6E3B2E 50%, #C97A4B 50%);" onclick="setTheme('autumn', this, true)" title="Herbst (Terrakotta & Bernstein)"></button>
+                <button class="theme-swatch" style="background: linear-gradient(135deg, #2D3748 50%, #718096 50%);" onclick="setTheme('anthracite', this, true)" title="Anthrazit & Schiefergrau"></button>
+                <label class="checkbox-pill" title="Farbschema automatisch passend zum Monat wählen">
+                    <input type="checkbox" id="seasonal-auto" checked onchange="toggleSeasonalAuto()">
+                    <span>Jahreszeiten-Automatik</span>
+                </label>
+            </div>
+
+            <div class="toolbar-group">
+                <span class="save-status" id="save-status">✓ Gespeichert</span>
+                <button class="btn btn-primary" onclick="exportAsPNG()" title="Plan direkt als hochauflösendes Bild herunterladen">🖼️ Als Bild (PNG)</button>
+                <button class="btn btn-primary" onclick="window.print()" title="Als PDF speichern oder drucken">🖨️ Als PDF drucken / speichern</button>
+            </div>
+        </div>
+
+        <!-- ZEILE 2: SCHNELL-BAUSTEINE, SORTIERUNG, BILDHÖHE & BACKUP -->
+        <div class="toolbar-row">
+            <div class="toolbar-group">
+                <span class="toolbar-label">Schnell-Termin:</span>
+                <button class="btn btn-snippet" onclick="addSnippet('cleaning')">+ 🧹 Reinigung</button>
+                <button class="btn btn-snippet" onclick="addSnippet('group')">+ ☕ Gruppentreff</button>
+                <button class="btn btn-snippet" onclick="addSnippet('beamer')">+ 📽️ Beamer</button>
+                <button class="btn btn-snippet" onclick="addSnippet('congregation')">+ 🎤 Gemeinde</button>
+                <button class="btn btn-snippet" onclick="addSnippet('empty')">+ Leer</button>
+                <button class="btn" onclick="sortEventsChronologically()" title="Termine automatisch nach Datum sortieren">⇅ Nach Datum sortieren</button>
+            </div>
+
+            <div class="toolbar-group">
+                <div class="slider-wrap" title="Höhe des unteren Bildbereichs stufenlos anpassen (0 = ausgeblendet)">
+                    <span class="toolbar-label">Bildhöhe:</span>
+                    <input type="range" id="visual-height-slider" min="0" max="260" value="130" oninput="handleVisualHeightChange(this.value)">
+                    <span id="visual-height-val" style="min-width: 38px;">130px</span>
+                </div>
+                <button class="btn" onclick="triggerImageUpload()" title="Eigenes Foto auswählen">📁 Foto</button>
+                <button class="btn" id="restore-svg-btn" onclick="restoreDefaultIllustration()" style="display: none;">🎨 Grafik</button>
+                <input type="file" id="image-upload-input" accept="image/*" style="display: none;" onchange="handleImageFile(event)">
+            </div>
+
+            <div class="toolbar-group">
+                <span class="toolbar-label">Sicherung:</span>
+                <button class="btn" onclick="exportJSON()" title="Plan als Backup-Datei (.json) herunterladen">💾 Backup</button>
+                <button class="btn" onclick="triggerJSONImport()" title="Gesicherte Backup-Datei (.json) wiederherstellen">📂 Laden</button>
+                <input type="file" id="json-import-input" accept=".json,application/json" style="display: none;" onchange="handleJSONImport(event)">
+                <button class="btn btn-danger" onclick="openResetModal()" title="Auf Standard-Vorlage zurücksetzen">↺ Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="edit-hint">
+        <span>💡 <strong>Tipp:</strong> Klicke direkt auf Texte zum Bearbeiten. Fahre mit der Maus über eine Terminzeile, um das <strong>„NEU / GEÄNDERT“</strong>-Abzeichen oder den Stern <strong>★</strong> zu setzen.</span>
+    </div>
+
+    <!-- ======================================================================
+         DIN A4 DOKUMENT
+         ====================================================================== -->
+    <div class="a4-page" id="document-root">
+
+        <!-- KOPFZEILE / BANNER -->
+        <header class="header-banner">
+            <div class="header-top">
+                <div>
+                    <h1 class="main-title" contenteditable="true" data-field="mainTitle">MONATSPLAN – PREDIGTDIENSTGRUPPE</h1>
+                    <div class="header-meta">
+                        <span class="month-pill" id="display-period">Dezember 2026</span>
+                    </div>
+                </div>
+            </div>
+            <div class="yeartext-box">
+                <span class="yeartext-label" contenteditable="true" data-field="yeartextLabel">Jahrestext 2026</span>
+                <div contenteditable="true" data-field="yeartextQuote">
+                    „Glücklich sind die, denen bewusst ist, dass sie Gott brauchen“ (Matthäus 5:3)
+                </div>
+            </div>
+        </header>
+
+        <!-- HAUPTBEREICH -->
+        <main class="content-body">
+            <div>
+                <div class="section-heading">
+                    <span>📅</span>
+                    <span contenteditable="true" data-field="tableHeading">Wichtige Termine &amp; Aktivitäten im Überblick</span>
+                </div>
+
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Uhrzeit</th>
+                            <th>Ereignis</th>
+                            <th>Bemerkung</th>
+                        </tr>
+                    </thead>
+                    <tbody id="schedule-body">
+                        <!-- Zeilen werden über JavaScript geladen -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SEPARATER BLOCK: SONNTAGSVORTRÄGE -->
+            <section class="talks-section" id="talks-section">
+                <div class="talks-header">
+                    <div class="talks-title">
+                        <span>📖</span>
+                        <span contenteditable="true" data-field="talksHeading">Öffentliche Vorträge am Sonntag</span>
+                    </div>
+                    <div class="talks-controls">
+                        <button type="button" class="mini-btn" onclick="recalculateSundays(true)" title="Alle 4 oder 5 Sonntage des gewählten Monats automatisch berechnen">📅 Sonntage berechnen</button>
+                        <button type="button" class="mini-btn" onclick="addTalkRow()" title="Weitere Vortragszeile hinzufügen">+ Zeile</button>
+                        <button type="button" class="mini-btn" id="toggle-talks-btn" onclick="toggleTalksVisibility()">Ausblenden</button>
+                    </div>
+                </div>
+                <div class="talks-body">
+                    <div class="talks-list" id="talks-list">
+                        <!-- Sonntags-Zeilen werden per JS gerendert -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- UNTERER BEREICH: STIMMUNGSBILD / GRAFIK-RAHMEN -->
+            <div class="visual-section" id="visual-section">
+                <div class="visual-frame" id="visual-frame" onclick="triggerImageUpload()" title="Klicken oder Bild hierher ziehen, um ein eigenes Foto einzufügen">
+                    <!-- Standard-SVG-Landschaftsgrafik -->
+                    <svg id="default-svg" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color: var(--svg-sky-top); stop-opacity: 1" />
+                                <stop offset="100%" style="stop-color: var(--svg-sky-bottom); stop-opacity: 1" />
+                            </linearGradient>
+                            <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" style="stop-color: var(--svg-sun); stop-opacity: 0.45" />
+                                <stop offset="100%" style="stop-color: var(--svg-sun); stop-opacity: 0" />
+                            </radialGradient>
+                        </defs>
+                        <rect width="800" height="220" fill="url(#skyGrad)" />
+                        <circle cx="580" cy="82" r="95" fill="url(#sunGlow)" />
+                        <circle cx="580" cy="82" r="32" style="fill: var(--svg-sun); opacity: 0.85;" />
+                        <path d="M0,155 Q160,95 340,145 T700,125 L800,135 L800,220 L0,220 Z" style="fill: var(--svg-hill-1); opacity: 0.65;" />
+                        <path d="M0,170 Q210,125 430,165 T800,145 L800,220 L0,220 Z" style="fill: var(--svg-hill-2); opacity: 0.8;" />
+                        <path d="M0,192 Q260,155 520,188 T800,175 L800,220 L0,220 Z" style="fill: var(--svg-hill-3); opacity: 0.92;" />
+                    </svg>
+
+                    <!-- Hochgeladenes Benutzerbild -->
+                    <img id="custom-image" src="" alt="Gruppenbild oder Monatsmotiv" style="display: none;">
+
+                    <div class="visual-overlay-hint">📷 Klicken oder Foto hineinziehen</div>
+                </div>
+                <div class="visual-caption" contenteditable="true" data-field="visualCaption">
+                    Wir freuen uns auf einen schönen gemeinsamen Monat!
+                </div>
+            </div>
+        </main>
+
+        <!-- FUSSZEILE -->
+        <footer class="page-footer">
+            <span contenteditable="true" data-field="standDate" id="footer-stand">Stand: 02.12.2026</span>
+        </footer>
+    </div>
+
+    <!-- ======================================================================
+         MODAL 1: NÄCHSTER MONAT ASSISTENT
+         ====================================================================== -->
+    <div class="modal-backdrop" id="next-month-modal">
+        <div class="modal-box">
+            <div class="modal-title" id="next-month-title">Wechsel zu Januar 2027</div>
+            <div class="modal-text">
+                Der Zeitraum wird auf <strong id="next-month-preview">Januar 2027</strong> umgestellt, das Stand-Datum auf heute aktualisiert und die <strong>Sonntage für die öffentlichen Vorträge</strong> automatisch neu berechnet.<br><br>
+                Möchtest du die bisherigen Termine in der Haupttabelle als Gerüst behalten oder mit einer leeren Liste starten?
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="closeNextMonthModal()">Abbrechen</button>
+                <button class="modal-btn" onclick="executeNextMonth(true)">Termine leeren</button>
+                <button class="modal-btn primary" onclick="executeNextMonth(false)">Als Gerüst behalten</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL 2: ZURÜCKSETZEN BESTÄTIGUNG
+         ====================================================================== -->
+    <div class="modal-backdrop" id="reset-modal">
+        <div class="modal-box">
+            <div class="modal-title">Vorlage wirklich zurücksetzen?</div>
+            <div class="modal-text">
+                Alle eigenen Texte, Termine und ein eventuell hochgeladenes Bild werden gelöscht und durch die Standard-Vorlage ersetzt.
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="closeResetModal()">Abbrechen</button>
+                <button class="modal-btn confirm-danger" onclick="confirmReset()">Ja, zurücksetzen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST FÜR RÜCKMELDUNGEN -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ======================================================================
+         JAVASCRIPT LOGIK
+         ====================================================================== -->
+    <script>
+        const STORAGE_KEY = 'jw_predigtdienst_monatsplan_v3';
+
+        const MONTHS = [
+            'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+            'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'
+        ];
+
+        const SEASON_BY_MONTH = {
+            'Dezember': 'winter',
+            'Januar': 'winter',
+            'Februar': 'winter',
+            'März': 'spring',
+            'April': 'spring',
+            'Mai': 'spring',
+            'Juni': 'summer',
+            'Juli': 'summer',
+            'August': 'summer',
+            'September': 'autumn',
+            'Oktober': 'autumn',
+            'November': 'autumn'
+        };
+
+        const CATEGORIES = [
+            { icon: '🧹', label: 'Saalreinigung' },
+            { icon: '☕', label: 'Gruppentreff' },
+            { icon: '📽️', label: 'Beamernachmittag' },
+            { icon: '🎤', label: 'Gemeinde' },
+            { icon: '📅', label: 'Termin' },
+            { icon: '📖', label: 'Vortrag / Studium' }
+        ];
+
+        const DEFAULT_EVENTS = [
+            {
+                date: 'KW 50 (07.12. – 13.12.)',
+                time: '—',
+                catIndex: 0,
+                highlight: false,
+                badge: 'none',
+                event: 'Saalreinigung',
+                note: 'jeweils Donnerstag und Sonntag nach der Zusammenkunft'
+            },
+            {
+                date: 'Sa., 12.12.26',
+                time: '09:30 Uhr',
+                catIndex: 1,
+                highlight: true,
+                badge: 'none',
+                event: 'Gruppentreff & Predigtdienst',
+                note: 'gemeinsamer Start in den Dienst mit anschließendem Frühstück'
+            },
+            {
+                date: 'So., 13.12.26',
+                time: '10:00 Uhr',
+                catIndex: 3,
+                highlight: false,
+                badge: 'neu',
+                event: 'Besonderer Vortrag (Gemeinde)',
+                note: 'Gastredner im Königreichssaal – Gäste sind herzlich willkommen'
+            },
+            {
+                date: 'Sa., 19.12.26',
+                time: '15:00 Uhr',
+                catIndex: 2,
+                highlight: true,
+                badge: 'none',
+                event: 'Gemeinsamer Beamernachmittag',
+                note: 'im Königreichssaal – bringt gerne auch etwas zum Essen/Trinken mit :)'
+            }
+        ];
+
+        const DEFAULT_TALKS = [
+            { date: 'So., 06.12.26', topic: '„Vortragsthema hier eintragen“', speaker: 'Redner / Versammlung' },
+            { date: 'So., 13.12.26', topic: '„Vortragsthema hier eintragen“', speaker: 'Gastredner (Versammlung)' },
+            { date: 'So., 20.12.26', topic: '„Vortragsthema hier eintragen“', speaker: 'Redner / Versammlung' },
+            { date: 'So., 27.12.26', topic: '„Vortragsthema hier eintragen“', speaker: 'Redner / Versammlung' }
+        ];
+
+        let state = {
+            month: 'Dezember',
+            year: '2026',
+            theme: 'winter',
+            seasonalAuto: true,
+            visualHeight: 130,
+            customImageData: null,
+            talksVisible: true,
+            talks: [],
+            fields: {},
+            events: []
+        };
+
+        let saveIndicatorTimeout = null;
+        let toastTimeout = null;
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                el.classList.remove('show');
+            }, 3000);
+        }
+
+        function notifySaved() {
+            const statusEl = document.getElementById('save-status');
+            statusEl.textContent = '⏳ Speichert...';
+            clearTimeout(saveIndicatorTimeout);
+            saveIndicatorTimeout = setTimeout(() => {
+                statusEl.textContent = '✓ Gespeichert';
+            }, 400);
+        }
+
+        function saveState() {
+            try {
+                document.querySelectorAll('[data-field]').forEach(el => {
+                    state.fields[el.getAttribute('data-field')] = el.innerHTML;
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                notifySaved();
+            } catch (e) {
+                const statusEl = document.getElementById('save-status');
+                statusEl.textContent = '⚠️ Speicher voll';
+            }
+        }
+
+        /* ======================================================================
+           ZEITRAUM & JAHRESZEITEN-FARBEN
+           ====================================================================== */
+        function handlePeriodChange() {
+            state.month = document.getElementById('month-select').value;
+            state.year = document.getElementById('year-select').value;
+            document.getElementById('display-period').textContent = `${state.month} ${state.year}`;
+
+            if (state.seasonalAuto) {
+                const season = SEASON_BY_MONTH[state.month] || 'winter';
+                setTheme(season, null, false);
+            }
+            saveState();
+        }
+
+        function toggleSeasonalAuto() {
+            state.seasonalAuto = document.getElementById('seasonal-auto').checked;
+            if (state.seasonalAuto) {
+                const season = SEASON_BY_MONTH[state.month] || 'winter';
+                setTheme(season, null, false);
+                showToast('Jahreszeiten-Farbautomatik aktiviert');
+            }
+            saveState();
+        }
+
+        function setTheme(themeName, btnEl, isManualClick) {
+            state.theme = themeName;
+            if (isManualClick) {
+                state.seasonalAuto = false;
+                document.getElementById('seasonal-auto').checked = false;
+            }
+
+            if (themeName === 'winter') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', themeName);
+            }
+
+            document.querySelectorAll('.theme-swatch').forEach(sw => sw.classList.remove('active'));
+            if (btnEl) {
+                btnEl.classList.add('active');
+            } else {
+                const map = { winter: 0, spring: 1, summer: 2, autumn: 3, anthracite: 4 };
+                const swatches = document.querySelectorAll('.theme-swatch');
+                if (swatches[map[themeName]]) swatches[map[themeName]].classList.add('active');
+            }
+            saveState();
+        }
+
+        /* ======================================================================
+           NÄCHSTER MONAT ASSISTENT
+           ====================================================================== */
+        function getNextMonthAndYear() {
+            const idx = MONTHS.indexOf(state.month);
+            if (idx === -1 || idx === 11) {
+                return { month: 'Januar', year: String(Number(state.year) + 1) };
+            }
+            return { month: MONTHS[idx + 1], year: state.year };
+        }
+
+        function openNextMonthModal() {
+            const next = getNextMonthAndYear();
+            document.getElementById('next-month-title').textContent = `Wechsel zu ${next.month} ${next.year}`;
+            document.getElementById('next-month-preview').textContent = `${next.month} ${next.year}`;
+            document.getElementById('next-month-modal').classList.add('open');
+        }
+
+        function closeNextMonthModal() {
+            document.getElementById('next-month-modal').classList.remove('open');
+        }
+
+        function formatTodayGerman() {
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+            return `${dd}.${mm}.${yyyy}`;
+        }
+
+        function executeNextMonth(clearRows) {
+            const next = getNextMonthAndYear();
+            state.month = next.month;
+            state.year = next.year;
+
+            document.getElementById('month-select').value = state.month;
+            document.getElementById('year-select').value = state.year;
+            document.getElementById('display-period').textContent = `${state.month} ${state.year}`;
+
+            // Stand-Datum auf heute aktualisieren
+            const standEl = document.getElementById('footer-stand');
+            standEl.textContent = `Stand: ${formatTodayGerman()}`;
+
+            // Status-Badges ("NEU" / "GEÄNDERT") zurücksetzen
+            if (clearRows) {
+                state.events = [
+                    {
+                        date: 'KW … (TT.MM. – TT.MM.)',
+                        time: '—',
+                        catIndex: 0,
+                        highlight: false,
+                        badge: 'none',
+                        event: 'Saalreinigung',
+                        note: 'jeweils Donnerstag und Sonntag nach der Zusammenkunft'
+                    }
+                ];
+            } else {
+                state.events.forEach(ev => {
+                    ev.badge = 'none';
+                });
+            }
+
+            // Sonntage für den neuen Monat automatisch berechnen
+            recalculateSundays(false);
+
+            if (state.seasonalAuto) {
+                const season = SEASON_BY_MONTH[state.month] || 'winter';
+                setTheme(season, null, false);
+            }
+
+            renderEvents();
+            saveState();
+            closeNextMonthModal();
+            showToast(`Umgeswitcht auf ${state.month} ${state.year} (Sonntage aktualisiert)`);
+        }
+
+        /* ======================================================================
+           SONNTAGSVORTRÄGE-LOGIK
+           ====================================================================== */
+        function getSundaysForMonth(monthName, yearStr) {
+            const monthIdx = MONTHS.indexOf(monthName);
+            const yearNum = parseInt(yearStr, 10);
+            if (monthIdx === -1 || isNaN(yearNum)) return [];
+
+            const sundays = [];
+            const date = new Date(yearNum, monthIdx, 1);
+            while (date.getMonth() === monthIdx) {
+                if (date.getDay() === 0) {
+                    const dd = String(date.getDate()).padStart(2, '0');
+                    const mm = String(monthIdx + 1).padStart(2, '0');
+                    const yy = String(yearNum).slice(-2);
+                    sundays.push(`So., ${dd}.${mm}.${yy}`);
+                }
+                date.setDate(date.getDate() + 1);
+            }
+            return sundays;
+        }
+
+        function recalculateSundays(notifyUser) {
+            const sundays = getSundaysForMonth(state.month, state.year);
+            state.talks = sundays.map((sunDate, idx) => {
+                const existing = state.talks && state.talks[idx];
+                return {
+                    date: sunDate,
+                    topic: existing ? existing.topic : '„Vortragsthema hier eintragen“',
+                    speaker: existing ? existing.speaker : 'Redner / Versammlung'
+                };
+            });
+            state.talksVisible = true;
+            updateTalksVisibilityUI();
+            renderTalks();
+            saveState();
+            if (notifyUser) {
+                showToast(`${sundays.length} Sonntage für ${state.month} ${state.year} berechnet`);
+            }
+        }
+
+        function renderTalks() {
+            const container = document.getElementById('talks-list');
+            container.innerHTML = '';
+
+            (state.talks || []).forEach((talk, idx) => {
+                const row = document.createElement('div');
+                row.className = 'talk-row';
+                row.innerHTML = `
+                    <div class="talk-date" contenteditable="true" oninput="updateTalk(${idx}, 'date', this.innerText)">${escapeHtml(talk.date)}</div>
+                    <div class="talk-topic" contenteditable="true" oninput="updateTalk(${idx}, 'topic', this.innerText)">${escapeHtml(talk.topic)}</div>
+                    <div class="talk-speaker" contenteditable="true" oninput="updateTalk(${idx}, 'speaker', this.innerText)">${escapeHtml(talk.speaker)}</div>
+                    <button type="button" class="talk-del-btn" onclick="deleteTalkRow(${idx})" title="Eintrag entfernen">✕</button>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function updateTalk(idx, key, val) {
+            if (state.talks[idx]) {
+                state.talks[idx][key] = val;
+                saveState();
+            }
+        }
+
+        function addTalkRow() {
+            const mm = getMonthNumberString();
+            const yy = String(state.year).slice(-2);
+            state.talks.push({
+                date: `So., TT.${mm}.${yy}`,
+                topic: '„Vortragsthema hier eintragen“',
+                speaker: 'Redner / Versammlung'
+            });
+            renderTalks();
+            saveState();
+        }
+
+        function deleteTalkRow(idx) {
+            state.talks.splice(idx, 1);
+            renderTalks();
+            saveState();
+        }
+
+        function toggleTalksVisibility() {
+            state.talksVisible = !state.talksVisible;
+            updateTalksVisibilityUI();
+            saveState();
+        }
+
+        function updateTalksVisibilityUI() {
+            const sec = document.getElementById('talks-section');
+            const btn = document.getElementById('toggle-talks-btn');
+            if (state.talksVisible) {
+                sec.classList.remove('collapsed');
+                btn.textContent = 'Ausblenden';
+            } else {
+                sec.classList.add('collapsed');
+                btn.textContent = 'Anzeigen';
+            }
+        }
+
+        /* ======================================================================
+           TERMIN-TABELLE, SCHNELL-BAUSTEINE, SORTIERUNG & BADGES
+           ====================================================================== */
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str || '';
+            return div.innerHTML;
+        }
+
+        function renderEvents() {
+            const tbody = document.getElementById('schedule-body');
+            tbody.innerHTML = '';
+
+            state.events.forEach((item, index) => {
+                const cat = CATEGORIES[item.catIndex % CATEGORIES.length];
+                const badgeType = item.badge || 'none';
+                const tr = document.createElement('tr');
+                tr.className = 'event-row' + (item.highlight ? ' highlight' : '');
+
+                let badgeHtml = '';
+                if (badgeType === 'neu') {
+                    badgeHtml = `<span class="status-badge neu">NEU</span>`;
+                } else if (badgeType === 'geaendert') {
+                    badgeHtml = `<span class="status-badge geaendert">GEÄNDERT</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td contenteditable="true" oninput="updateEvent(${index}, 'date', this.innerText)">${escapeHtml(item.date)}</td>
+                    <td contenteditable="true" oninput="updateEvent(${index}, 'time', this.innerText)">${escapeHtml(item.time)}</td>
+                    <td>
+                        <div class="event-cell-wrap">
+                            <button type="button" class="cat-icon-btn" onclick="cycleCategory(${index})" title="Kategorie: ${cat.label} (Klicken zum Wechseln)">${cat.icon}</button>
+                            <div class="event-title-wrap">
+                                ${badgeHtml}
+                                <span contenteditable="true" oninput="updateEvent(${index}, 'event', this.innerText)">${escapeHtml(item.event)}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="row-actions">
+                            <button type="button" class="row-btn badge-toggle ${badgeType !== 'none' ? 'active' : ''}" onclick="cycleBadge(${index})" title="Stempel wechseln: Aus → NEU → GEÄNDERT">🏷️</button>
+                            <button type="button" class="row-btn star ${item.highlight ? 'active' : ''}" onclick="toggleHighlight(${index})" title="Zeile farblich hervorheben">★</button>
+                            <button type="button" class="row-btn" onclick="moveRow(${index}, -1)" title="Nach oben">↑</button>
+                            <button type="button" class="row-btn" onclick="moveRow(${index}, 1)" title="Nach unten">↓</button>
+                            <button type="button" class="row-btn delete" onclick="deleteRow(${index})" title="Zeile löschen">✕</button>
+                        </div>
+                        <div contenteditable="true" oninput="updateEvent(${index}, 'note', this.innerText)">${escapeHtml(item.note)}</div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateEvent(index, key, val) {
+            if (state.events[index]) {
+                state.events[index][key] = val;
+                saveState();
+            }
+        }
+
+        function cycleCategory(index) {
+            state.events[index].catIndex = (state.events[index].catIndex + 1) % CATEGORIES.length;
+            renderEvents();
+            saveState();
+        }
+
+        function cycleBadge(index) {
+            const order = ['none', 'neu', 'geaendert'];
+            const current = state.events[index].badge || 'none';
+            const next = order[(order.indexOf(current) + 1) % order.length];
+            state.events[index].badge = next;
+            renderEvents();
+            saveState();
+        }
+
+        function toggleHighlight(index) {
+            state.events[index].highlight = !state.events[index].highlight;
+            renderEvents();
+            saveState();
+        }
+
+        function moveRow(index, dir) {
+            const target = index + dir;
+            if (target < 0 || target >= state.events.length) return;
+            const tmp = state.events[index];
+            state.events[index] = state.events[target];
+            state.events[target] = tmp;
+            renderEvents();
+            saveState();
+        }
+
+        function deleteRow(index) {
+            if (state.events.length <= 1) {
+                showToast('Mindestens eine Zeile bleibt erhalten.');
+                return;
+            }
+            state.events.splice(index, 1);
+            renderEvents();
+            saveState();
+        }
+
+        function getMonthNumberString() {
+            const idx = MONTHS.indexOf(state.month);
+            return String((idx === -1 ? 11 : idx) + 1).padStart(2, '0');
+        }
+
+        function addSnippet(type) {
+            const mm = getMonthNumberString();
+            const yy = String(state.year).slice(-2);
+
+            const templates = {
+                cleaning: {
+                    date: `KW … (TT.${mm}. – TT.${mm}.)`,
+                    time: '—',
+                    catIndex: 0,
+                    highlight: false,
+                    badge: 'none',
+                    event: 'Saalreinigung',
+                    note: 'jeweils Donnerstag und Sonntag nach der Zusammenkunft'
+                },
+                group: {
+                    date: `Sa., TT.${mm}.${yy}`,
+                    time: '09:30 Uhr',
+                    catIndex: 1,
+                    highlight: true,
+                    badge: 'none',
+                    event: 'Gruppentreff & Predigtdienst',
+                    note: 'gemeinsamer Start in den Dienst mit anschließendem Frühstück'
+                },
+                beamer: {
+                    date: `Sa., TT.${mm}.${yy}`,
+                    time: '15:00 Uhr',
+                    catIndex: 2,
+                    highlight: true,
+                    badge: 'none',
+                    event: 'Gemeinsamer Beamernachmittag',
+                    note: 'im Königreichssaal – bringt gerne auch etwas zum Essen/Trinken mit :)'
+                },
+                congregation: {
+                    date: `So., TT.${mm}.${yy}`,
+                    time: '10:00 Uhr',
+                    catIndex: 3,
+                    highlight: false,
+                    badge: 'none',
+                    event: 'Gemeinde-Veranstaltung',
+                    note: 'Details / Ort hier eintragen'
+                },
+                empty: {
+                    date: `Sa., TT.${mm}.${yy}`,
+                    time: '10:00 Uhr',
+                    catIndex: 4,
+                    highlight: false,
+                    badge: 'none',
+                    event: 'Neuer Termin',
+                    note: 'Bemerkung eintragen'
+                }
+            };
+
+            state.events.push(templates[type] || templates.empty);
+            renderEvents();
+            saveState();
+            showToast('Terminzeile hinzugefügt');
+        }
+
+        // Chronologische Sortierung anhand deutscher Datumsangaben (z.B. 02.06.25, Sa., 12.12., KW 50 (07.12. - 13.12.))
+        function parseGermanDateScore(dateStr) {
+            if (!dateStr) return Number.MAX_SAFE_INTEGER;
+            // Suche nach dem ersten DD.MM. oder DD.MM.YY(YY)
+            const match = dateStr.match(/(\d{1,2})\.(\d{1,2})\.(?:(\d{2,4}))?/);
+            if (!match) return Number.MAX_SAFE_INTEGER - 1;
+
+            const day = parseInt(match[1], 10);
+            const month = parseInt(match[2], 10);
+            let year = match[3] ? parseInt(match[3], 10) : parseInt(state.year, 10);
+            if (year < 100) year += 2000;
+
+            return year * 10000 + month * 100 + day;
+        }
+
+        function sortEventsChronologically() {
+            state.events.sort((a, b) => parseGermanDateScore(a.date) - parseGermanDateScore(b.date));
+            renderEvents();
+            saveState();
+            showToast('Termine chronologisch sortiert');
+        }
+
+        /* ======================================================================
+           BILDHÖHEN-REGLER & BILD-UPLOAD
+           ====================================================================== */
+        function handleVisualHeightChange(val) {
+            state.visualHeight = parseInt(val, 10);
+            updateVisualUI();
+            saveState();
+        }
+
+        function updateVisualUI() {
+            const section = document.getElementById('visual-section');
+            const frame = document.getElementById('visual-frame');
+            const slider = document.getElementById('visual-height-slider');
+            const valLabel = document.getElementById('visual-height-val');
+            const defaultSvg = document.getElementById('default-svg');
+            const customImg = document.getElementById('custom-image');
+            const restoreBtn = document.getElementById('restore-svg-btn');
+
+            const h = typeof state.visualHeight === 'number' ? state.visualHeight : 130;
+            slider.value = h;
+            valLabel.textContent = h === 0 ? 'Aus' : `${h}px`;
+
+            if (h <= 0) {
+                section.classList.add('hidden');
+            } else {
+                section.classList.remove('hidden');
+                frame.style.height = `${h}px`;
+            }
+
+            if (state.customImageData) {
+                defaultSvg.style.display = 'none';
+                customImg.src = state.customImageData;
+                customImg.style.display = 'block';
+                restoreBtn.style.display = 'inline-flex';
+            } else {
+                customImg.style.display = 'none';
+                customImg.src = '';
+                defaultSvg.style.display = 'block';
+                restoreBtn.style.display = 'none';
+            }
+        }
+
+        function triggerImageUpload() {
+            document.getElementById('image-upload-input').click();
+        }
+
+        function processImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 1200;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxWidth) {
+                        h = Math.round((h * maxWidth) / w);
+                        w = maxWidth;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    state.customImageData = canvas.toDataURL('image/jpeg', 0.84);
+                    if (state.visualHeight === 0) state.visualHeight = 130;
+                    updateVisualUI();
+                    saveState();
+                    showToast('Eigenes Foto eingefügt');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleImageFile(event) {
+            const file = event.target.files[0];
+            processImageFile(file);
+            event.target.value = '';
+        }
+
+        function restoreDefaultIllustration() {
+            state.customImageData = null;
+            updateVisualUI();
+            saveState();
+            showToast('Standard-Grafik wiederhergestellt');
+        }
+
+        const visualFrame = document.getElementById('visual-frame');
+        visualFrame.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            visualFrame.classList.add('dragover');
+        });
+        visualFrame.addEventListener('dragleave', () => {
+            visualFrame.classList.remove('dragover');
+        });
+        visualFrame.addEventListener('drop', (e) => {
+            e.preventDefault();
+            visualFrame.classList.remove('dragover');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                processImageFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        /* ======================================================================
+           DIREKTER HOCHAUFLÖSENDER PNG-EXPORT (OFFLINE-FÄHIG VIA HTML5 CANVAS)
+           ====================================================================== */
+        function wrapCanvasText(ctx, text, maxWidth) {
+            const words = (text || '').split(/\s+/);
+            const lines = [];
+            let currentLine = '';
+
+            for (let i = 0; i < words.length; i++) {
+                const word = words[i];
+                const testLine = currentLine ? currentLine + ' ' + word : word;
+                if (ctx.measureText(testLine).width <= maxWidth) {
+                    currentLine = testLine;
+                } else {
+                    if (currentLine) lines.push(currentLine);
+                    currentLine = word;
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines.length ? lines : [''];
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            const radius = typeof r === 'number'
+                ? { tl: r, tr: r, br: r, bl: r }
+                : { tl: 0, tr: 0, br: 0, bl: 0, ...r };
+            ctx.beginPath();
+            ctx.moveTo(x + radius.tl, y);
+            ctx.lineTo(x + w - radius.tr, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + radius.tr);
+            ctx.lineTo(x + w, y + h - radius.br);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - radius.br, y + h);
+            ctx.lineTo(x + radius.bl, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - radius.bl);
+            ctx.lineTo(x, y + radius.tl);
+            ctx.quadraticCurveTo(x, y, x + radius.tl, y);
+            ctx.closePath();
+        }
+
+        async function exportAsPNG() {
+            showToast('Erstelle hochauflösendes PNG...');
+
+            // Aktuelle CSS-Theme-Variablen auslesen
+            const styles = getComputedStyle(document.documentElement);
+            const cPrimary = styles.getPropertyValue('--primary').trim();
+            const cPrimaryLight = styles.getPropertyValue('--primary-light').trim();
+            const cAccent = styles.getPropertyValue('--accent').trim();
+            const cAccentSoft = styles.getPropertyValue('--accent-soft').trim();
+            const cAccentBg = styles.getPropertyValue('--accent-bg').trim();
+            const cBgTint = styles.getPropertyValue('--bg-tint').trim();
+            const cBorder = styles.getPropertyValue('--border-color').trim();
+            const cTextDark = styles.getPropertyValue('--text-dark').trim();
+            const cTextMuted = styles.getPropertyValue('--text-muted').trim();
+
+            // DIN A4 Proportionen (2x Retina = 1588 x 2246 px)
+            const W = 1588;
+            const H = 2246;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            // Weißer Hintergrund
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, W, H);
+
+            const fontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+            const padX = 60;
+
+            // 1. HEADER-BANNER
+            const mainTitle = document.querySelector('[data-field="mainTitle"]').innerText.trim();
+            const periodText = `${state.month} ${state.year}`;
+            const ytLabel = document.querySelector('[data-field="yeartextLabel"]').innerText.trim();
+            const ytQuote = document.querySelector('[data-field="yeartextQuote"]').innerText.trim();
+
+            ctx.font = `400 25px ${fontStack}`;
+            const ytLines = wrapCanvasText(ctx, ytQuote, W - padX * 2 - 56);
+            const ytBoxH = 46 + ytLines.length * 34;
+            const headerH = 185 + ytBoxH;
+
+            const grad = ctx.createLinearGradient(0, 0, W, headerH);
+            grad.addColorStop(0, cPrimary);
+            grad.addColorStop(1, cPrimaryLight);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, headerH);
+
+            // Akzentlinie unten am Banner
+            ctx.fillStyle = cAccent;
+            ctx.fillRect(0, headerH, W, 10);
+
+            // Haupttitel
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `800 44px ${fontStack}`;
+            ctx.textBaseline = 'top';
+            ctx.fillText(mainTitle, padX, 46);
+
+            // Monats-Pill
+            ctx.font = `700 27px ${fontStack}`;
+            const pillW = ctx.measureText(periodText).width + 44;
+            drawRoundedRect(ctx, padX, 108, pillW, 48, 12);
+            ctx.fillStyle = cAccent;
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(periodText, padX + 22, 118);
+
+            // Jahrestext-Box
+            const ytY = 176;
+            drawRoundedRect(ctx, padX, ytY, W - padX * 2, ytBoxH, { tr: 12, br: 12 });
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.13)';
+            ctx.fill();
+            ctx.fillStyle = cAccentSoft;
+            ctx.fillRect(padX, ytY, 7, ytBoxH);
+
+            ctx.fillStyle = cAccentSoft;
+            ctx.font = `700 20px ${fontStack}`;
+            ctx.fillText(ytLabel.toUpperCase(), padX + 26, ytY + 14);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `400 25px ${fontStack}`;
+            ytLines.forEach((line, i) => {
+                ctx.fillText(line, padX + 26, ytY + 44 + i * 34);
+            });
+
+            // 2. TABELLEN-ÜBERSCHRIFT
+            let curY = headerH + 46;
+            const tableHeading = document.querySelector('[data-field="tableHeading"]').innerText.trim();
+            ctx.fillStyle = cPrimary;
+            ctx.font = `700 24px ${fontStack}`;
+            ctx.fillText(`📅  ${tableHeading.toUpperCase()}`, padX, curY);
+
+            curY += 38;
+            ctx.strokeStyle = cBorder;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(padX, curY);
+            ctx.lineTo(W - padX, curY);
+            ctx.stroke();
+
+            // Spaltenköpfe
+            curY += 20;
+            const tableW = W - padX * 2;
+            const col1X = padX + 22;
+            const col2X = padX + tableW * 0.24;
+            const col3X = padX + tableW * 0.37;
+            const col4X = padX + tableW * 0.67;
+
+            ctx.fillStyle = cTextMuted;
+            ctx.font = `700 21px ${fontStack}`;
+            ctx.fillText('DATUM', col1X, curY);
+            ctx.fillText('UHRZEIT', col2X, curY);
+            ctx.fillText('EREIGNIS', col3X, curY);
+            ctx.fillText('BEMERKUNG', col4X, curY);
+            curY += 34;
+
+            // 3. TERMIN-ZEILEN
+            state.events.forEach(item => {
+                const cat = CATEGORIES[item.catIndex % CATEGORIES.length];
+                const badge = item.badge || 'none';
+
+                ctx.font = `700 25px ${fontStack}`;
+                const dateLines = wrapCanvasText(ctx, item.date, tableW * 0.21);
+
+                ctx.font = `700 25px ${fontStack}`;
+                const eventLines = wrapCanvasText(ctx, item.event, tableW * 0.24);
+
+                ctx.font = `400 24px ${fontStack}`;
+                const noteLines = wrapCanvasText(ctx, item.note, tableW * 0.31);
+
+                const badgeExtra = badge !== 'none' ? 32 : 0;
+                const maxLines = Math.max(dateLines.length, eventLines.length, noteLines.length);
+                const rowH = Math.max(76, 36 + maxLines * 32 + badgeExtra);
+
+                // Zeilenkarte
+                drawRoundedRect(ctx, padX, curY, tableW, rowH, 14);
+                ctx.fillStyle = item.highlight ? cAccentBg : cBgTint;
+                ctx.fill();
+                ctx.strokeStyle = cBorder;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Linker Farbbalken
+                drawRoundedRect(ctx, padX, curY, 8, rowH, { tl: 14, bl: 14 });
+                ctx.fillStyle = item.highlight ? cAccent : cPrimary;
+                ctx.fill();
+
+                const textStartY = curY + 22;
+
+                // Spalte 1: Datum
+                ctx.fillStyle = cPrimary;
+                ctx.font = `700 25px ${fontStack}`;
+                dateLines.forEach((l, i) => ctx.fillText(l, col1X, textStartY + i * 32));
+
+                // Spalte 2: Uhrzeit
+                ctx.fillStyle = cTextDark;
+                ctx.font = `600 25px ${fontStack}`;
+                ctx.fillText(item.time || '', col2X, textStartY);
+
+                // Spalte 3: Icon + Badge + Ereignis
+                ctx.font = `28px ${fontStack}`;
+                ctx.fillText(cat.icon, col3X, textStartY - 2);
+
+                let evTextY = textStartY;
+                const evTextX = col3X + 44;
+
+                if (badge === 'neu' || badge === 'geaendert') {
+                    const labelTxt = badge === 'neu' ? 'NEU' : 'GEÄNDERT';
+                    ctx.font = `800 17px ${fontStack}`;
+                    const bW = ctx.measureText(labelTxt).width + 18;
+                    drawRoundedRect(ctx, evTextX, evTextY - 4, bW, 26, 6);
+                    ctx.fillStyle = badge === 'neu' ? '#DCFCE7' : '#FEF3C7';
+                    ctx.fill();
+                    ctx.fillStyle = badge === 'neu' ? '#166534' : '#92400E';
+                    ctx.fillText(labelTxt, evTextX + 9, evTextY + 1);
+                    evTextY += 30;
+                }
+
+                ctx.fillStyle = cTextDark;
+                ctx.font = `700 25px ${fontStack}`;
+                eventLines.forEach((l, i) => ctx.fillText(l, evTextX, evTextY + i * 32));
+
+                // Spalte 4: Bemerkung
+                ctx.fillStyle = cTextMuted;
+                ctx.font = `400 24px ${fontStack}`;
+                noteLines.forEach((l, i) => ctx.fillText(l, col4X, textStartY + i * 32));
+
+                curY += rowH + 14;
+            });
+
+            // 3b. SONNTAGSVORTRÄGE-BLOCK (WENN EINGEBLENDET)
+            if (state.talksVisible && state.talks && state.talks.length > 0) {
+                curY += 12;
+                const talksHeading = document.querySelector('[data-field="talksHeading"]').innerText.trim();
+                const talkRows = state.talks;
+                const boxPad = 24;
+                const rowSpacing = 10;
+                const talkRowH = 54;
+                const boxH = boxPad + 44 + talkRows.length * (talkRowH + rowSpacing) - rowSpacing + boxPad;
+
+                drawRoundedRect(ctx, padX, curY, tableW, boxH, 18);
+                ctx.fillStyle = cBgTint;
+                ctx.fill();
+                ctx.strokeStyle = cBorder;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = cPrimary;
+                ctx.font = `700 22px ${fontStack}`;
+                ctx.fillText(`📖  ${talksHeading.toUpperCase()}`, padX + boxPad, curY + boxPad);
+
+                let innerY = curY + boxPad + 36;
+                ctx.strokeStyle = cBorder;
+                ctx.beginPath();
+                ctx.moveTo(padX + boxPad, innerY);
+                ctx.lineTo(padX + tableW - boxPad, innerY);
+                ctx.stroke();
+                innerY += 14;
+
+                talkRows.forEach(t => {
+                    const innerW = tableW - boxPad * 2;
+                    drawRoundedRect(ctx, padX + boxPad, innerY, innerW, talkRowH, 10);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fill();
+                    ctx.strokeStyle = cBorder;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    drawRoundedRect(ctx, padX + boxPad, innerY, 7, talkRowH, { tl: 10, bl: 10 });
+                    ctx.fillStyle = cAccent;
+                    ctx.fill();
+
+                    ctx.fillStyle = cPrimary;
+                    ctx.font = `700 23px ${fontStack}`;
+                    ctx.fillText(t.date || '', padX + boxPad + 22, innerY + 14);
+
+                    ctx.fillStyle = cTextDark;
+                    ctx.font = `600 23px ${fontStack}`;
+                    ctx.fillText(t.topic || '', padX + boxPad + 235, innerY + 14);
+
+                    ctx.fillStyle = cTextMuted;
+                    ctx.font = `400 21px ${fontStack}`;
+                    const spW = ctx.measureText(t.speaker || '').width;
+                    ctx.fillText(t.speaker || '', padX + boxPad + innerW - 18 - spW, innerY + 16);
+
+                    innerY += talkRowH + rowSpacing;
+                });
+
+                curY += boxH + 16;
+            }
+
+            // 4. FUSSZEILE & UNTERES STIMMUNGSBILD
+            const footerH = 74;
+            const footerY = H - footerH;
+
+            ctx.fillStyle = cBgTint;
+            ctx.fillRect(0, footerY, W, footerH);
+            ctx.strokeStyle = cBorder;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, footerY);
+            ctx.lineTo(W, footerY);
+            ctx.stroke();
+
+            const standTxt = document.querySelector('[data-field="standDate"]').innerText.trim();
+            ctx.fillStyle = cTextMuted;
+            ctx.font = `400 22px ${fontStack}`;
+            ctx.fillText(standTxt, padX, footerY + 25);
+
+            // Stimmungsbild (falls Höhe > 0)
+            if (state.visualHeight > 0) {
+                const captionTxt = document.querySelector('[data-field="visualCaption"]').innerText.trim();
+                const scaledImgH = Math.round(state.visualHeight * 2);
+                const imgY = footerY - 64 - scaledImgH;
+
+                if (imgY > curY + 10) {
+                    ctx.save();
+                    drawRoundedRect(ctx, padX, imgY, tableW, scaledImgH, 22);
+                    ctx.clip();
+
+                    if (state.customImageData) {
+                        await new Promise(resolve => {
+                            const im = new Image();
+                            im.onload = () => {
+                                const scale = Math.max(tableW / im.width, scaledImgH / im.height);
+                                const dw = im.width * scale;
+                                const dh = im.height * scale;
+                                ctx.drawImage(im, padX + (tableW - dw) / 2, imgY + (scaledImgH - dh) / 2, dw, dh);
+                                resolve();
+                            };
+                            im.onerror = resolve;
+                            im.src = state.customImageData;
+                        });
+                    } else {
+                        // Landschafts-Illustration direkt auf Canvas zeichnen
+                        const skyTop = styles.getPropertyValue('--svg-sky-top').trim();
+                        const skyBot = styles.getPropertyValue('--svg-sky-bottom').trim();
+                        const sunCol = styles.getPropertyValue('--svg-sun').trim();
+                        const hill1 = styles.getPropertyValue('--svg-hill-1').trim();
+                        const hill2 = styles.getPropertyValue('--svg-hill-2').trim();
+                        const hill3 = styles.getPropertyValue('--svg-hill-3').trim();
+
+                        const sGrad = ctx.createLinearGradient(0, imgY, 0, imgY + scaledImgH);
+                        sGrad.addColorStop(0, skyTop);
+                        sGrad.addColorStop(1, skyBot);
+                        ctx.fillStyle = sGrad;
+                        ctx.fillRect(padX, imgY, tableW, scaledImgH);
+
+                        const sx = padX + tableW * 0.72;
+                        const sy = imgY + scaledImgH * 0.37;
+                        ctx.globalAlpha = 0.25;
+                        ctx.fillStyle = sunCol;
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, scaledImgH * 0.42, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.globalAlpha = 0.85;
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, scaledImgH * 0.15, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Hügel
+                        ctx.globalAlpha = 0.65;
+                        ctx.fillStyle = hill1;
+                        ctx.beginPath();
+                        ctx.moveTo(padX, imgY + scaledImgH * 0.7);
+                        ctx.quadraticCurveTo(padX + tableW * 0.25, imgY + scaledImgH * 0.42, padX + tableW * 0.55, imgY + scaledImgH * 0.65);
+                        ctx.quadraticCurveTo(padX + tableW * 0.8, imgY + scaledImgH * 0.52, padX + tableW, imgY + scaledImgH * 0.62);
+                        ctx.lineTo(padX + tableW, imgY + scaledImgH);
+                        ctx.lineTo(padX, imgY + scaledImgH);
+                        ctx.fill();
+
+                        ctx.globalAlpha = 0.82;
+                        ctx.fillStyle = hill2;
+                        ctx.beginPath();
+                        ctx.moveTo(padX, imgY + scaledImgH * 0.78);
+                        ctx.quadraticCurveTo(padX + tableW * 0.35, imgY + scaledImgH * 0.55, padX + tableW * 0.65, imgY + scaledImgH * 0.75);
+                        ctx.quadraticCurveTo(padX + tableW * 0.85, imgY + scaledImgH * 0.64, padX + tableW, imgY + scaledImgH * 0.7);
+                        ctx.lineTo(padX + tableW, imgY + scaledImgH);
+                        ctx.lineTo(padX, imgY + scaledImgH);
+                        ctx.fill();
+
+                        ctx.globalAlpha = 0.94;
+                        ctx.fillStyle = hill3;
+                        ctx.beginPath();
+                        ctx.moveTo(padX, imgY + scaledImgH * 0.88);
+                        ctx.quadraticCurveTo(padX + tableW * 0.4, imgY + scaledImgH * 0.7, padX + tableW * 0.75, imgY + scaledImgH * 0.86);
+                        ctx.lineTo(padX + tableW, imgY + scaledImgH * 0.8);
+                        ctx.lineTo(padX + tableW, imgY + scaledImgH);
+                        ctx.lineTo(padX, imgY + scaledImgH);
+                        ctx.fill();
+                        ctx.globalAlpha = 1;
+                    }
+                    ctx.restore();
+
+                    // Bild-Rahmen
+                    drawRoundedRect(ctx, padX, imgY, tableW, scaledImgH, 22);
+                    ctx.strokeStyle = cBorder;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    // Bildunterschrift
+                    ctx.fillStyle = cTextMuted;
+                    ctx.font = `italic 23px ${fontStack}`;
+                    const capW = ctx.measureText(captionTxt).width;
+                    ctx.fillText(captionTxt, (W - capW) / 2, imgY + scaledImgH + 16);
+                }
+            }
+
+            // Download auslösen
+            const link = document.createElement('a');
+            link.download = `Monatsplan_${state.month}_${state.year}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast(`Bild „Monatsplan_${state.month}_${state.year}.png“ gespeichert!`);
+        }
+
+        /* ======================================================================
+           JSON BACKUP (EXPORT & IMPORT)
+           ====================================================================== */
+        function exportJSON() {
+            saveState();
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Monatsplan_Backup_${state.month}_${state.year}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup-Datei (.json) heruntergeladen');
+        }
+
+        function triggerJSONImport() {
+            document.getElementById('json-import-input').click();
+        }
+
+        function handleJSONImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (!imported || !Array.isArray(imported.events)) {
+                        showToast('Ungültige Backup-Datei.');
+                        return;
+                    }
+                    state = { ...state, ...imported };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    applyStateToDOM();
+                    showToast('Backup erfolgreich wiederhergestellt!');
+                } catch (err) {
+                    showToast('Fehler beim Lesen der Backup-Datei.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        /* ======================================================================
+           RESET MODAL & INITIALISIERUNG
+           ====================================================================== */
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.add('open');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.remove('open');
+        }
+
+        function confirmReset() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+
+        function applyStateToDOM() {
+            document.getElementById('month-select').value = state.month || 'Dezember';
+            document.getElementById('year-select').value = state.year || '2026';
+            document.getElementById('display-period').textContent = `${state.month} ${state.year}`;
+            document.getElementById('seasonal-auto').checked = state.seasonalAuto !== false;
+
+            setTheme(state.theme || 'winter', null, false);
+
+            if (state.fields) {
+                document.querySelectorAll('[data-field]').forEach(el => {
+                    const key = el.getAttribute('data-field');
+                    if (state.fields[key] !== undefined) {
+                        el.innerHTML = state.fields[key];
+                    }
+                });
+            }
+
+            renderEvents();
+            updateTalksVisibilityUI();
+            renderTalks();
+            updateVisualUI();
+        }
+
+        function init() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                } else {
+                    state.events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+                    state.talks = JSON.parse(JSON.stringify(DEFAULT_TALKS));
+                }
+            } catch (e) {
+                state.events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+                state.talks = JSON.parse(JSON.stringify(DEFAULT_TALKS));
+            }
+
+            if (!Array.isArray(state.events) || state.events.length === 0) {
+                state.events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+            }
+            if (!Array.isArray(state.talks)) {
+                state.talks = JSON.parse(JSON.stringify(DEFAULT_TALKS));
+            }
+
+            applyStateToDOM();
+
+            document.querySelectorAll('[data-field]').forEach(el => {
+                el.addEventListener('input', saveState);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
